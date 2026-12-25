@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-season="winter">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -11,15 +11,30 @@
   <meta name="author" content="Nhật Huy">
   <meta name="theme-color" id="meta-theme-color" content="#111317">
 
-  <!-- Áp dụng giao diện Sáng/Tối tức thì theo thời gian thực ngay trước khi render -->
+  <!-- Áp dụng giao diện Sáng/Tối & Mùa tức thì theo thời gian thực ngay trước khi render -->
   <script>
     (function () {
-      const hour = new Date().getHours();
+      const now = new Date();
+      const hour = now.getHours();
+      const month = now.getMonth() + 1; // 1..12
       const autoTheme = (hour >= 6 && hour < 18) ? "light" : "dark";
+      const season =
+        month <= 3 ? "spring" :
+        month <= 6 ? "summer" :
+        month <= 9 ? "fall" : "winter";
+
+      const META_COLORS = {
+        spring: { light: "#f4f7f2", dark: "#0d171c" },
+        summer: { light: "#eaf6f7", dark: "#131412" },
+        fall:   { light: "#f5efe6", dark: "#19120e" },
+        winter: { light: "#edf3f8", dark: "#0e1520" }
+      };
+
       document.documentElement.setAttribute("data-theme", autoTheme);
+      document.documentElement.setAttribute("data-season", season);
       const metaTheme = document.getElementById("meta-theme-color");
       if (metaTheme) {
-        metaTheme.setAttribute("content", autoTheme === "light" ? "#e9efe7" : "#111317");
+        metaTheme.setAttribute("content", META_COLORS[season][autoTheme]);
       }
     })();
   </script>
@@ -71,7 +86,7 @@
       --glass-bg: rgba(255, 255, 255, 0.045);
       --glass-border: rgba(255, 255, 255, 0.16);
       --glass-border-highlight: rgba(255, 255, 255, 0.45);
-      --glass-shadow: 
+      --glass-shadow:
         0 30px 80px rgba(0, 0, 0, 0.8),
         inset 0 1.5px 2px rgba(255, 255, 255, 0.35),
         inset 0 -2px 4px rgba(0, 0, 0, 0.65);
@@ -108,7 +123,7 @@
       --glass-bg: rgba(255, 255, 255, 0.65);
       --glass-border: rgba(255, 255, 255, 0.88);
       --glass-border-highlight: rgba(255, 255, 255, 1);
-      --glass-shadow: 
+      --glass-shadow:
         0 25px 60px rgba(32, 45, 35, 0.08),
         inset 0 2px 3px rgba(255, 255, 255, 0.95),
         inset 0 -2px 4px rgba(32, 45, 35, 0.04);
@@ -138,6 +153,81 @@
       --orb-1: rgba(255, 255, 255, 0.92);
       --orb-2: rgba(187, 247, 208, 0.5);
       --orb-3: rgba(254, 243, 199, 0.45);
+    }
+
+    /* ==========================================================
+       SEASONAL PALETTES (01-03 Xuân, 04-06 Hạ, 07-09 Thu, 10-12 Đông)
+       ========================================================== */
+    :root[data-season="spring"][data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #fbf7f8 0%, #f1f6f2 62%, #e6f0ec 100%);
+      --glass-glow: rgba(244, 114, 182, 0.14);
+      --shimmer-highlight: #db2777;
+      --pill-hover-border: #f9a8d4;
+      --orb-1: rgba(255, 250, 252, 0.95);
+      --orb-2: rgba(252, 231, 243, 0.65);
+      --orb-3: rgba(220, 252, 231, 0.55);
+    }
+    :root[data-season="spring"][data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #17272e 0%, #0d171c 66%, #070d11 100%);
+      --glass-glow: rgba(45, 212, 191, 0.18);
+      --shimmer-highlight: #5eead4;
+      --orb-1: rgba(94, 234, 212, 0.24);
+      --orb-2: rgba(56, 189, 248, 0.24);
+      --orb-3: rgba(153, 246, 228, 0.18);
+    }
+
+    :root[data-season="summer"][data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #f4fbfc 0%, #e5f3f5 62%, #d8ecee 100%);
+      --glass-glow: rgba(14, 165, 233, 0.14);
+      --shimmer-highlight: #0284c7;
+      --pill-hover-border: #7dd3fc;
+      --orb-1: rgba(255, 255, 255, 0.94);
+      --orb-2: rgba(186, 230, 253, 0.55);
+      --orb-3: rgba(204, 251, 241, 0.5);
+    }
+    :root[data-season="summer"][data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #24231c 0%, #121311 66%, #080908 100%);
+      --glass-glow: rgba(250, 204, 21, 0.16);
+      --shimmer-highlight: #fde047;
+      --orb-1: rgba(254, 240, 138, 0.22);
+      --orb-2: rgba(148, 163, 184, 0.24);
+      --orb-3: rgba(253, 224, 71, 0.14);
+    }
+
+    :root[data-season="fall"][data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #faf6f0 0%, #efe7dc 62%, #e4d8c8 100%);
+      --glass-glow: rgba(217, 119, 6, 0.14);
+      --shimmer-highlight: #c2410c;
+      --pill-hover-border: #fdba74;
+      --orb-1: rgba(255, 251, 245, 0.94);
+      --orb-2: rgba(254, 215, 170, 0.52);
+      --orb-3: rgba(254, 243, 199, 0.5);
+    }
+    :root[data-season="fall"][data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #2e2016 0%, #17110d 66%, #0b0806 100%);
+      --glass-glow: rgba(245, 158, 11, 0.2);
+      --shimmer-highlight: #fbbf24;
+      --orb-1: rgba(251, 191, 36, 0.22);
+      --orb-2: rgba(194, 65, 12, 0.22);
+      --orb-3: rgba(254, 215, 170, 0.14);
+    }
+
+    :root[data-season="winter"][data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #f6f9fc 0%, #e7eff6 62%, #d9e6f1 100%);
+      --glass-glow: rgba(59, 130, 246, 0.14);
+      --shimmer-highlight: #2563eb;
+      --pill-hover-border: #93c5fd;
+      --orb-1: rgba(255, 255, 255, 0.96);
+      --orb-2: rgba(219, 234, 254, 0.65);
+      --orb-3: rgba(224, 242, 254, 0.55);
+    }
+    :root[data-season="winter"][data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #162336 0%, #0d1522 66%, #070b12 100%);
+      --glass-glow: rgba(125, 211, 252, 0.18);
+      --shimmer-highlight: #bae6fd;
+      --orb-1: rgba(186, 230, 253, 0.24);
+      --orb-2: rgba(99, 102, 241, 0.2);
+      --orb-3: rgba(125, 211, 252, 0.16);
     }
 
     body {
@@ -185,6 +275,25 @@
       pointer-events: none;
       overflow: hidden;
       contain: strict;
+    }
+
+    /* Dải sáng mờ tĩnh góc trên cho mùa Đông (Dark) */
+    .winter-aurora {
+      position: absolute;
+      top: -120px;
+      right: -100px;
+      width: 560px;
+      height: 280px;
+      background: radial-gradient(ellipse at 65% 30%, rgba(125, 211, 252, 0.22) 0%, rgba(94, 234, 212, 0.12) 45%, transparent 75%);
+      filter: blur(42px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    :root[data-season="winter"][data-theme="dark"] .winter-aurora {
+      opacity: 0.9;
     }
 
     #ambient-particles {
@@ -516,7 +625,7 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 0 22px var(--glass-glow);
       transform-origin: center center;
       will-change: transform;
-      transition: 
+      transition:
         transform 0.72s var(--silky-ease),
         box-shadow 0.72s var(--silky-ease);
       cursor: pointer;
@@ -598,7 +707,7 @@
       align-items: center;
       opacity: 0.45;
       transform: scale(0.95) translateZ(0);
-      transition: 
+      transition:
         opacity 0.5s var(--spring-easing),
         transform 0.55s var(--spring-easing);
       will-change: transform, opacity;
@@ -660,7 +769,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: 
+      animation:
         blurReveal 0.95s var(--spring-easing) forwards,
         textShimmer 5.5s linear infinite;
       will-change: background-position, transform, opacity;
@@ -811,7 +920,7 @@
       z-index: 100;
       opacity: 0;
       pointer-events: none;
-      transition: 
+      transition:
         opacity 0.4s var(--spring-easing),
         backdrop-filter 0.45s var(--spring-easing),
         -webkit-backdrop-filter 0.45s var(--spring-easing);
@@ -836,7 +945,7 @@
       text-align: center;
       opacity: 0;
       transform: scale(0.95) translateY(10px);
-      transition: 
+      transition:
         transform 0.5s var(--spring-easing),
         opacity 0.4s var(--spring-easing);
       will-change: transform, opacity;
@@ -962,9 +1071,7 @@
       box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
     }
 
-    /* ==========================================================
-       SPOTIFY & IOS27 MUSIC PLAYER MODAL STYLING (LIQUID WATER PHYSICS)
-       ========================================================== */
+    /* SPOTIFY & IOS27 MUSIC PLAYER MODAL STYLING */
     .music-modal-card {
       background: var(--glass-bg);
       backdrop-filter: blur(24px) saturate(180%);
@@ -1004,7 +1111,7 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: 
+      background:
         radial-gradient(circle at center, transparent 18%, rgba(255, 255, 255, 0.06) 19%, transparent 20%),
         repeating-radial-gradient(
           circle at center,
@@ -1128,19 +1235,8 @@
       z-index: 2;
     }
 
-    .ios27-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 0px;
-      height: 0px;
-      background: transparent;
-    }
-
-    .ios27-slider::-moz-range-thumb {
-      width: 0px;
-      height: 0px;
-      background: transparent;
-      border: none;
-    }
+    .ios27-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 0px; height: 0px; background: transparent; }
+    .ios27-slider::-moz-range-thumb { width: 0px; height: 0px; background: transparent; border: none; }
 
     .player-controls-row {
       position: relative;
@@ -1181,23 +1277,9 @@
       justify-content: center;
     }
 
-    .player-ctrl-btn.main-play i {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    #modal-play-icon.fa-play {
-      transform: translateX(2px);
-    }
-
-    .player-ctrl-btn:hover {
-      transform: scale(1.08);
-      border-color: var(--glass-border-highlight);
-      background: var(--pill-hover-bg);
-    }
+    .player-ctrl-btn.main-play i { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    #modal-play-icon.fa-play { transform: translateX(2px); }
+    .player-ctrl-btn:hover { transform: scale(1.08); border-color: var(--glass-border-highlight); background: var(--pill-hover-bg); }
 
     .volume-control-wrapper {
       position: relative;
@@ -1212,16 +1294,8 @@
       margin-top: 12px;
     }
 
-    .volume-control-wrapper i {
-      font-size: 0.88rem;
-      color: var(--text-title);
-      width: 20px;
-      text-align: center;
-    }
+    .volume-control-wrapper i { font-size: 0.88rem; color: var(--text-title); width: 20px; text-align: center; }
 
-    /* ==========================================================
-       NỐT NHẠC, PIANO & VIOLIN XUẤT HIỆN TỪ DƯỚI POP-UP, BAY LÊN VÀ BỊ HÚT VÀO ĐĨA THAN
-       ========================================================== */
     .floating-music-note {
       position: absolute;
       left: 0;
@@ -1237,78 +1311,28 @@
       transform-origin: center center;
     }
 
-    /* ==========================================================
-       MOBILE PERFORMANCE TUNING (GIẢM TẢI GPU & COMPOSITOR TRÊN ĐIỆN THOẠI)
-       ========================================================== */
     @media (max-width: 768px) {
-      .liquid-orb {
-        filter: blur(14px);
-        opacity: 0.65;
-      }
-
-      .orb-primary {
-        width: 280px;
-        height: 280px;
-      }
-
-      .orb-secondary {
-        width: 250px;
-        height: 250px;
-      }
-
-      .orb-accent {
-        width: 210px;
-        height: 210px;
-      }
-
+      .liquid-orb { filter: blur(14px); opacity: 0.65; }
+      .orb-primary { width: 280px; height: 280px; }
+      .orb-secondary { width: 250px; height: 250px; }
+      .orb-accent { width: 210px; height: 210px; }
+      .winter-aurora { width: 320px; height: 180px; filter: blur(28px); }
       .liquid-card-ios26 {
         backdrop-filter: blur(14px) saturate(150%);
         -webkit-backdrop-filter: blur(14px) saturate(150%);
-        box-shadow:
-          0 20px 50px rgba(0, 0, 0, 0.65),
-          inset 0 1px 1.5px rgba(255, 255, 255, 0.25);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 1.5px rgba(255, 255, 255, 0.25);
       }
-
-      .ios26-quote-card,
-      .ios26-link-item,
-      .glass-btn-ios26,
-      .theme-toggle-track,
-      .btn-action-item,
-      .btn-download-icon,
-      .player-ctrl-btn {
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+      .ios26-quote-card, .ios26-link-item, .glass-btn-ios26, .theme-toggle-track, .btn-action-item, .btn-download-icon, .player-ctrl-btn {
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       }
-
-      .ios26-nav-dock {
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-      }
-
-      .qr-glass-card,
-      .music-modal-card {
-        backdrop-filter: blur(14px) saturate(150%);
-        -webkit-backdrop-filter: blur(14px) saturate(150%);
-      }
-
-      .quote-text {
-        animation: textShimmer 6.5s linear infinite;
-        opacity: 1;
-      }
-
-      .quote-author {
-        opacity: 1;
-        animation: none;
-      }
+      .ios26-nav-dock { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+      .qr-glass-card, .music-modal-card { backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); }
+      .quote-text { animation: textShimmer 6.5s linear infinite; opacity: 1; }
+      .quote-author { opacity: 1; animation: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .liquid-orb,
-      .avatar-breathe-wrap,
-      .quote-text,
-      .quote-author,
-      .vinyl-record.spinning,
-      .music-btn.playing i {
+      .liquid-orb, .avatar-breathe-wrap, .quote-text, .quote-author, .vinyl-record.spinning, .music-btn.playing i {
         animation: none !important;
       }
     }
@@ -1318,6 +1342,7 @@
 
   <!-- BACKGROUND SPHERES & INTERACTIVE AMBIENT CANVAS -->
   <div class="ios26-bg-canvas">
+    <div class="winter-aurora"></div>
     <div class="liquid-orb orb-primary"></div>
     <div class="liquid-orb orb-secondary"></div>
     <div class="liquid-orb orb-accent"></div>
@@ -1398,7 +1423,7 @@
     <div class="bottom-nav-container">
       <nav class="ios26-nav-dock" id="nav-dock">
         <div class="nav-indicator-pill" id="nav-indicator"></div>
-        
+
         <button class="nav-tab-btn" data-index="0" aria-label="Social">
           <i class="fa-solid fa-share-nodes"></i>
         </button>
@@ -1423,7 +1448,7 @@
         <div id="qrcode-canvas"></div>
         <img src="images/Huy.png" alt="Avatar" class="qr-avatar-center" decoding="async">
       </div>
-      
+
       <div class="qr-actions-row">
         <button class="btn-action-item" id="copy-btn">
           <i class="fa-regular fa-copy"></i>
@@ -1513,6 +1538,13 @@
     const SERVICE_ID = "service_040502w";
     const TEMPLATE_ID = "template_dc22zks";
 
+    const SEASON_META_COLORS = {
+      spring: { light: "#f4f7f2", dark: "#0d171c" },
+      summer: { light: "#eaf6f7", dark: "#131412" },
+      fall:   { light: "#f5efe6", dark: "#19120e" },
+      winter: { light: "#edf3f8", dark: "#0e1520" }
+    };
+
     let manualThemePeriod = null;
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1536,18 +1568,28 @@
     });
 
     /* ==========================================================
-       AUTO-THEME & ĐỒNG HỒ ĐỒNG BỘ CHÍNH XÁC VỚI THỜI GIAN THIẾT BỊ
+       AUTO-THEME, SEASON & ĐỒNG HỒ ĐỒNG BỘ THIẾT BỊ
        ========================================================== */
     function getAutoThemeByTime(date = new Date()) {
       const hour = date.getHours();
       return (hour >= 6 && hour < 18) ? "light" : "dark";
     }
 
-    function applyTheme(theme) {
+    function getSeasonByDate(date = new Date()) {
+      const month = date.getMonth() + 1;
+      if (month <= 3) return "spring";
+      if (month <= 6) return "summer";
+      if (month <= 9) return "fall";
+      return "winter";
+    }
+
+    function applyTheme(theme, season = getSeasonByDate(new Date())) {
       document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-season", season);
       const metaTheme = document.getElementById("meta-theme-color");
       if (metaTheme) {
-        metaTheme.setAttribute("content", theme === "light" ? "#e9efe7" : "#111317");
+        const palette = SEASON_META_COLORS[season] || SEASON_META_COLORS.winter;
+        metaTheme.setAttribute("content", palette[theme] || (theme === "light" ? "#e9efe7" : "#111317"));
       }
     }
 
@@ -1555,7 +1597,8 @@
       localStorage.removeItem("ios26-user-overridden");
       localStorage.removeItem("ios26-theme");
       manualThemePeriod = null;
-      applyTheme(getAutoThemeByTime(new Date()));
+      const now = new Date();
+      applyTheme(getAutoThemeByTime(now), getSeasonByDate(now));
     }
 
     function initDeviceSyncClock() {
@@ -1570,12 +1613,17 @@
         clockEl.textContent = `${hours}:${minutes}:${seconds}`;
 
         const currentAutoTheme = getAutoThemeByTime(now);
+        const currentSeason = getSeasonByDate(now);
+
         if (manualThemePeriod && manualThemePeriod !== currentAutoTheme) {
           manualThemePeriod = null;
         }
 
-        if (!manualThemePeriod && document.documentElement.getAttribute("data-theme") !== currentAutoTheme) {
-          applyTheme(currentAutoTheme);
+        const activeTheme = document.documentElement.getAttribute("data-theme");
+        const activeSeason = document.documentElement.getAttribute("data-season");
+
+        if (activeSeason !== currentSeason || (!manualThemePeriod && activeTheme !== currentAutoTheme)) {
+          applyTheme(manualThemePeriod ? activeTheme : currentAutoTheme, currentSeason);
         }
 
         const msUntilNextSecond = 1000 - now.getMilliseconds();
@@ -1594,14 +1642,8 @@
       if (!dock || !btns.length) return;
 
       const items = btns.map(btn => ({
-        btn,
-        icon: btn.querySelector("i"),
-        scale: 1,
-        targetScale: 1,
-        x: 0,
-        targetX: 0,
-        vScale: 0,
-        vX: 0
+        btn, icon: btn.querySelector("i"),
+        scale: 1, targetScale: 1, x: 0, targetX: 0, vScale: 0, vX: 0
       }));
 
       let isHovering = false;
@@ -1642,10 +1684,7 @@
 
       function resetTargets() {
         isHovering = false;
-        items.forEach(item => {
-          item.targetScale = 1;
-          item.targetX = 0;
-        });
+        items.forEach(item => { item.targetScale = 1; item.targetX = 0; });
         if (!animId) animId = requestAnimationFrame(updatePhysics);
       }
 
@@ -1718,7 +1757,7 @@
     }
 
     /* ==========================================================
-       3. INTERACTIVE AMBIENT CANVAS (FIREFLIES & FALLING LEAVES)
+       3. SEASONAL AMBIENT CANVAS (XUÂN / HẠ / THU / ĐÔNG x LIGHT / DARK)
        ========================================================== */
     function initAmbientCanvas() {
       const canvas = document.getElementById("ambient-particles");
@@ -1746,75 +1785,163 @@
       let lastTouchMoveTime = 0;
 
       window.addEventListener("resize", resizeCanvas, { passive: true });
-
       window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-        mouse.active = true;
+        mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
       }, { passive: true });
-
       window.addEventListener("touchmove", (e) => {
         const now = performance.now();
         if (now - lastTouchMoveTime < 24) return;
         lastTouchMoveTime = now;
         if (e.touches[0]) {
-          mouse.x = e.touches[0].clientX;
-          mouse.y = e.touches[0].clientY;
-          mouse.active = true;
+          mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; mouse.active = true;
         }
       }, { passive: true });
-
       window.addEventListener("mouseleave", () => { mouse.active = false; });
       window.addEventListener("touchend", () => { mouse.active = false; });
 
-      const LEAF_PALETTES = [
-        { main: "#4ade80", edge: "#15803d", vein: "#dcfce7" },
-        { main: "#22c55e", edge: "#166534", vein: "#bbf7d0" },
-        { main: "#84cc16", edge: "#4d7c0f", vein: "#ecfccb" },
-        { main: "#e09f3e", edge: "#b45309", vein: "#fef3c7" },
-        { main: "#ea580c", edge: "#9a3412", vein: "#ffedd5" }
+      const FALL_LEAF_PALETTES = [
+        { main: "#d97706", edge: "#92400e", vein: "#fef3c7" }, // Cam đất
+        { main: "#eab308", edge: "#a16207", vein: "#fef9c3" }, // Vàng úa
+        { main: "#ea580c", edge: "#7c2d12", vein: "#ffedd5" }  // Đỏ gạch thu
       ];
 
-      const PARTICLE_COUNT = isMobileViewport ? 26 : 54;
-      const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-        x: Math.random() * cssWidth,
-        y: Math.random() * cssHeight,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 2.3 + 1.5,
-        leafSize: Math.random() * 5 + 6.5,
-        rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.025,
-        flipPhase: Math.random() * Math.PI * 2,
-        flipSpeed: 0.02 + Math.random() * 0.025,
-        swayAmp: 0.45 + Math.random() * 0.55,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.02,
-        swirlDir: Math.random() > 0.5 ? 1 : -1,
-        orbitRadius: 28 + Math.random() * 54,
-        palette: LEAF_PALETTES[Math.floor(Math.random() * LEAF_PALETTES.length)]
-      }));
+      const SPRING_PETAL_PALETTES = [
+        { main: "#fbcfe8", edge: "#f472b6" }, // Hồng phấn nhạt
+        { main: "#fde68a", edge: "#f59e0b" }  // Vàng mai dịu
+      ];
 
-      function drawNaturalLeaf(p, alpha) {
+      const PARTICLE_COUNT = isMobileViewport ? 22 : 46;
+      const particles = Array.from({ length: PARTICLE_COUNT }, () => {
+        const layer = Math.random() < 0.45 ? "far" : "near";
+        return {
+          x: Math.random() * cssWidth,
+          y: Math.random() * cssHeight,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          radius: layer === "near" ? (Math.random() * 2.2 + 1.8) : (Math.random() * 1.4 + 0.9),
+          leafSize: Math.random() * 4.5 + 6.5,
+          petalSize: Math.random() * 4.5 + 6,
+          bubbleRadius: layer === "near" ? (Math.random() * 14 + 10) : (Math.random() * 8 + 5),
+          snowRadius: layer === "near" ? (Math.random() * 2.6 + 2.2) : (Math.random() * 1.4 + 0.8),
+          layer,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.022,
+          flipPhase: Math.random() * Math.PI * 2,
+          flipSpeed: 0.02 + Math.random() * 0.02,
+          swayAmp: 0.4 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.012 + Math.random() * 0.018,
+          swirlDir: Math.random() > 0.5 ? 1 : -1,
+          orbitRadius: 28 + Math.random() * 50,
+          fallPalette: FALL_LEAF_PALETTES[Math.floor(Math.random() * FALL_LEAF_PALETTES.length)],
+          petalPalette: SPRING_PETAL_PALETTES[Math.floor(Math.random() * SPRING_PETAL_PALETTES.length)]
+        };
+      });
+
+      // Vệt sáng mảnh thưa cho Mùa Hạ - Dark (tắt hẳn sau khi lướt ngang)
+      let streak = null;
+      let streakCooldownFrames = 240;
+
+      function maybeSpawnSummerStreak() {
+        if (streak || streakCooldownFrames > 0 || isMobileViewport) {
+          if (streakCooldownFrames > 0) streakCooldownFrames--;
+          return;
+        }
+        if (Math.random() < 0.004) {
+          const fromLeft = Math.random() > 0.5;
+          streak = {
+            x: fromLeft ? -60 : cssWidth + 60,
+            y: Math.random() * cssHeight * 0.55 + 20,
+            vx: fromLeft ? 7.5 : -7.5,
+            vy: 2.1,
+            len: 95,
+            life: 0,
+            maxLife: 46
+          };
+          streakCooldownFrames = 420;
+        }
+      }
+
+      function drawSummerStreak() {
+        if (!streak) return;
+        streak.x += streak.vx;
+        streak.y += streak.vy;
+        streak.life++;
+        const progress = streak.life / streak.maxLife;
+        const alpha = progress < 0.25 ? progress / 0.25 : Math.max(0, 1 - (progress - 0.25) / 0.75);
+
+        ctx.save();
+        const dir = streak.vx > 0 ? -1 : 1;
+        const grad = ctx.createLinearGradient(
+          streak.x, streak.y,
+          streak.x + dir * streak.len, streak.y - streak.vy * 12
+        );
+        grad.addColorStop(0, `rgba(254, 240, 138, ${alpha * 0.85})`);
+        grad.addColorStop(1, "rgba(254, 240, 138, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(streak.x, streak.y);
+        ctx.lineTo(streak.x + dir * streak.len, streak.y - streak.vy * 12);
+        ctx.stroke();
+        ctx.restore();
+
+        if (streak.life >= streak.maxLife) {
+          streak = null;
+        }
+      }
+
+      function drawSpringPetal(p, alpha, windAngle) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation + windAngle);
+        const s = p.petalSize;
+        ctx.globalAlpha = Math.min(0.9, alpha * 0.85);
+
+        const grad = ctx.createLinearGradient(-s, -s * 0.5, s, s * 0.5);
+        grad.addColorStop(0, p.petalPalette.main);
+        grad.addColorStop(1, p.petalPalette.edge);
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.9);
+        ctx.bezierCurveTo(s * 0.95, -s * 0.65, s * 0.9, s * 0.65, 0, s);
+        ctx.bezierCurveTo(-s * 0.9, s * 0.65, -s * 0.95, -s * 0.65, 0, -s * 0.9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSummerBokeh(p, alpha) {
+        ctx.save();
+        const r = p.bubbleRadius;
+        const grad = ctx.createRadialGradient(p.x - r * 0.25, p.y - r * 0.25, r * 0.1, p.x, p.y, r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.26})`);
+        grad.addColorStop(0.75, `rgba(125, 211, 252, ${alpha * 0.08})`);
+        grad.addColorStop(1, `rgba(14, 165, 233, ${alpha * 0.22})`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.45})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFallLeaf(p, alpha) {
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
-
         const tiltScale = 0.55 + 0.45 * Math.abs(Math.cos(p.flipPhase));
         ctx.scale(1, tiltScale);
-
         const s = p.leafSize;
-        ctx.globalAlpha = Math.min(0.95, alpha + 0.25);
-
-        if (!isMobileViewport) {
-          ctx.shadowColor = "rgba(20, 31, 22, 0.16)";
-          ctx.shadowBlur = 6;
-          ctx.shadowOffsetY = 3;
-        }
+        ctx.globalAlpha = Math.min(0.95, alpha + 0.22);
 
         const grad = ctx.createLinearGradient(-s, -s * 0.5, s, s * 0.5);
-        grad.addColorStop(0, p.palette.main);
-        grad.addColorStop(1, p.palette.edge);
+        grad.addColorStop(0, p.fallPalette.main);
+        grad.addColorStop(1, p.fallPalette.edge);
         ctx.fillStyle = grad;
 
         ctx.beginPath();
@@ -1824,34 +1951,26 @@
         ctx.closePath();
         ctx.fill();
 
-        if (!isMobileViewport) {
-          ctx.shadowColor = "transparent";
-        }
-
-        ctx.strokeStyle = p.palette.edge;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(-s * 1.15, 0);
-        ctx.quadraticCurveTo(-s * 1.45, s * 0.15, -s * 1.6, s * 0.25);
-        ctx.stroke();
-
-        ctx.strokeStyle = p.palette.vein;
+        ctx.strokeStyle = p.fallPalette.vein;
         ctx.lineWidth = 0.65;
-        ctx.globalAlpha = Math.min(0.75, alpha * 0.8);
+        ctx.globalAlpha = Math.min(0.7, alpha * 0.75);
         ctx.beginPath();
-        ctx.moveTo(-s * 1.05, 0);
-        ctx.lineTo(s * 1.0, 0);
-        ctx.moveTo(-s * 0.3, 0);
-        ctx.lineTo(s * 0.1, -s * 0.35);
-        ctx.moveTo(-s * 0.3, 0);
-        ctx.lineTo(s * 0.1, s * 0.35);
-        ctx.moveTo(s * 0.2, 0);
-        ctx.lineTo(s * 0.55, -s * 0.28);
-        ctx.moveTo(s * 0.2, 0);
-        ctx.lineTo(s * 0.55, s * 0.28);
+        ctx.moveTo(-s * 1.0, 0);
+        ctx.lineTo(s * 0.95, 0);
         ctx.stroke();
-
         ctx.restore();
+      }
+
+      function drawGlowParticle(p, alpha, coreRgb, haloRgb, haloMult) {
+        const r = p.radius * (1 + (p.boost || 0) * 0.35);
+        const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * haloMult);
+        glow.addColorStop(0, `rgba(${coreRgb}, ${alpha})`);
+        glow.addColorStop(0.45, `rgba(${haloRgb}, ${alpha * 0.42})`);
+        glow.addColorStop(1, `rgba(${haloRgb}, 0)`);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * haloMult, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       let rafId = null;
@@ -1864,6 +1983,14 @@
 
         ctx.clearRect(0, 0, cssWidth, cssHeight);
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        const season = document.documentElement.getAttribute("data-season") || "winter";
+        const windGust = Math.sin(performance.now() * 0.0005) * 0.45;
+
+        if (!isLight && season === "summer") {
+          maybeSpawnSummerStreak();
+        } else {
+          streak = null;
+        }
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -1875,66 +2002,93 @@
             const dx = mouse.x - p.x;
             const dy = mouse.y - p.y;
             const dist = Math.hypot(dx, dy);
-            const influenceRadius = 250;
-
+            const influenceRadius = 240;
             if (dist < influenceRadius && dist > 1) {
               const norm = 1 - dist / influenceRadius;
-              proximityBoost = norm * 0.5;
+              proximityBoost = norm * 0.45;
               const nx = dx / dist;
               const ny = dy / dist;
-
               if (dist > p.orbitRadius) {
-                const pull = norm * norm * 0.085;
-                p.vx += nx * pull;
-                p.vy += ny * pull;
+                p.vx += nx * norm * norm * 0.07;
+                p.vy += ny * norm * norm * 0.07;
               } else {
-                const repel = (1 - dist / p.orbitRadius) * 0.038;
-                p.vx -= nx * repel;
-                p.vy -= ny * repel;
+                p.vx -= nx * (1 - dist / p.orbitRadius) * 0.032;
+                p.vy -= ny * (1 - dist / p.orbitRadius) * 0.032;
               }
-
-              const swirl = norm * 0.045 * p.swirlDir;
-              p.vx += -ny * swirl;
-              p.vy += nx * swirl;
-              p.rotation += p.rotSpeed * (1 + norm * 2.2);
+              p.vx += -ny * norm * 0.04 * p.swirlDir;
+              p.vy += nx * norm * 0.04 * p.swirlDir;
             }
           }
+          p.boost = proximityBoost;
 
           p.vx *= 0.965;
           p.vy *= 0.965;
 
-          if (isLight) {
-            const windSway = Math.sin(p.phase * 1.2) * p.swayAmp;
-            p.x += p.vx + windSway;
-            p.y += p.vy + 0.55 + Math.cos(p.phase) * 0.15;
-            p.rotation += p.rotSpeed + windSway * 0.02;
-          } else {
-            p.x += p.vx + Math.sin(p.phase) * 0.28;
-            p.y += p.vy - 0.16 + Math.cos(p.phase * 0.8) * 0.14;
-          }
-
-          if (p.x < -30) p.x = cssWidth + 30;
-          if (p.x > cssWidth + 30) p.x = -30;
-          if (p.y < -30) p.y = cssHeight + 30;
-          if (p.y > cssHeight + 30) p.y = -30;
-
-          const basePulse = 0.55 + Math.sin(p.phase * 1.4) * 0.3;
+          const basePulse = 0.55 + Math.sin(p.phase * 1.4) * 0.28;
           const finalAlpha = Math.min(1, basePulse + proximityBoost);
 
           if (isLight) {
-            drawNaturalLeaf(p, finalAlpha);
+            if (season === "spring") {
+              p.x += p.vx + Math.sin(p.phase * 1.2) * p.swayAmp + windGust;
+              p.y += p.vy + 0.55;
+              p.rotation += p.rotSpeed;
+              drawSpringPetal(p, finalAlpha, windGust * 0.35);
+            } else if (season === "summer") {
+              const speedFactor = p.layer === "near" ? 0.38 : 0.22;
+              p.x += p.vx + Math.sin(p.phase) * 0.25;
+              p.y += p.vy - speedFactor;
+              drawSummerBokeh(p, finalAlpha * 0.72);
+            } else if (season === "fall") {
+              p.x += p.vx + Math.sin(p.phase * 1.2) * p.swayAmp;
+              p.y += p.vy + 0.58;
+              p.rotation += p.rotSpeed;
+              drawFallLeaf(p, finalAlpha);
+            } else {
+              // Winter light: tuyết rơi 2 lớp (xa mờ, gần nét, drift ngang nhỏ)
+              const fallSpeed = p.layer === "near" ? 0.78 : 0.36;
+              const driftX = (p.layer === "near" ? 0.22 : 0.1) * Math.sin(p.phase);
+              p.x += p.vx * 0.4 + driftX;
+              p.y += p.vy * 0.4 + fallSpeed;
+              ctx.save();
+              ctx.globalAlpha = p.layer === "near" ? Math.min(0.95, finalAlpha) : Math.min(0.55, finalAlpha * 0.55);
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.snowRadius, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
           } else {
-            const dynamicRadius = p.radius * (1 + proximityBoost * 0.35);
-            const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, dynamicRadius * 4.2);
-            glow.addColorStop(0, `rgba(255, 252, 225, ${finalAlpha})`);
-            glow.addColorStop(0.4, `rgba(253, 224, 71, ${finalAlpha * 0.45})`);
-            glow.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, dynamicRadius * 4.2, 0, Math.PI * 2);
-            ctx.fill();
+            if (season === "spring") {
+              p.x += p.vx + Math.sin(p.phase * 0.9) * 0.24;
+              p.y += p.vy - 0.14 + Math.cos(p.phase * 0.7) * 0.12;
+              drawGlowParticle(p, finalAlpha * 0.85, "204, 251, 241", "45, 212, 191", isMobileViewport ? 4.4 : 6.4);
+            } else if (season === "summer") {
+              p.x += p.vx + Math.sin(p.phase) * 0.28;
+              p.y += p.vy - 0.16 + Math.cos(p.phase * 0.8) * 0.14;
+              drawGlowParticle(p, finalAlpha, "255, 252, 225", "253, 224, 71", 4.2);
+            } else if (season === "fall") {
+              // Lissajous / sin chậm tạo độ sâu ấm áp
+              const lissajousX = Math.sin(p.phase * 0.7 + p.orbitRadius) * 0.42;
+              const lissajousY = Math.sin(p.phase * 1.4) * 0.22;
+              p.x += p.vx * 0.6 + lissajousX;
+              p.y += p.vy * 0.6 + lissajousY;
+              drawGlowParticle(p, finalAlpha * 0.92, "254, 243, 199", "245, 158, 11", 4.8);
+            } else {
+              // Winter dark: tinh thể/bụi tuyết sáng trắng-xanh băng (nhẹ hơn đom đóm)
+              p.x += p.vx * 0.35 + Math.sin(p.phase * 0.8) * 0.14;
+              p.y += p.vy * 0.35 + 0.32;
+              drawGlowParticle(p, finalAlpha * 0.72, "240, 249, 255", "125, 211, 252", 2.9);
+            }
           }
+
+          if (p.x < -36) p.x = cssWidth + 36;
+          if (p.x > cssWidth + 36) p.x = -36;
+          if (p.y < -36) p.y = cssHeight + 36;
+          if (p.y > cssHeight + 36) p.y = -36;
+        }
+
+        if (!isLight && season === "summer") {
+          drawSummerStreak();
         }
 
         rafId = requestAnimationFrame(animate);
@@ -1959,13 +2113,13 @@
       toggle.addEventListener("click", () => {
         const currentTheme = document.documentElement.getAttribute("data-theme");
         const newTheme = currentTheme === "light" ? "dark" : "light";
+        const now = new Date();
 
-        manualThemePeriod = getAutoThemeByTime(new Date());
+        manualThemePeriod = getAutoThemeByTime(now);
         mainCard.classList.add("theme-transitioning");
 
         setTimeout(() => {
-          applyTheme(newTheme);
-
+          applyTheme(newTheme, getSeasonByDate(now));
           setTimeout(() => {
             mainCard.classList.remove("theme-transitioning");
           }, 50);
@@ -1994,7 +2148,6 @@
           const navH = bottomNavEl ? bottomNavEl.offsetHeight : 0;
           const currentTabPage = tabPages[index];
           const contentH = currentTabPage ? currentTabPage.scrollHeight : 0;
-
           mainCard.style.height = `${topBarH + headerH + contentH + navH}px`;
         });
       }
@@ -2019,9 +2172,7 @@
         adjustCardHeight(index);
       }
 
-      navBtns.forEach((btn, i) => {
-        btn.addEventListener("click", () => switchTab(i));
-      });
+      navBtns.forEach((btn, i) => btn.addEventListener("click", () => switchTab(i)));
 
       let resizeTimer;
       window.addEventListener("resize", () => {
@@ -2048,9 +2199,7 @@
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.className = "ios26-link-item";
-        if (item.id) {
-          a.setAttribute("data-mail-id", item.id);
-        }
+        if (item.id) a.setAttribute("data-mail-id", item.id);
         a.innerHTML = `
           <img src="${item.icon}" alt="${item.title}" class="link-icon" loading="lazy" decoding="async">
           <span class="link-label">${item.title}</span>
@@ -2085,12 +2234,8 @@
         modal.setAttribute("aria-hidden", "false");
         if (!qrGenerated) {
           new QRCode(qrCanvas, {
-            text: shareUrl,
-            width: 156,
-            height: 156,
-            colorDark: "#08090a",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
+            text: shareUrl, width: 156, height: 156,
+            colorDark: "#08090a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H
           });
           qrGenerated = true;
         }
@@ -2113,16 +2258,13 @@
             copyText.textContent = "Copy link";
             copyBtn.style.background = "rgba(255, 255, 255, 0.15)";
           }, 2000);
-        }).catch(() => {
-          copyText.textContent = "Error!";
-        });
+        }).catch(() => { copyText.textContent = "Error!"; });
       });
 
       downloadBtn.addEventListener("click", () => {
         const link = document.createElement('a');
         link.download = 'w.bio_qr';
         link.href = 'images/w.bio_qr.png';
-
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -2161,21 +2303,17 @@
           const match = ua.match(/SM-[A-Z0-9]+/i);
           model = match ? match[0] : "Samsung Galaxy";
         } else if (/xiaomi|redmi|poco/i.test(ua)) {
-          vendor = "Xiaomi";
-          model = "Xiaomi Device";
+          vendor = "Xiaomi"; model = "Xiaomi Device";
         } else if (/oppo|CPH\d+/i.test(ua)) {
-          vendor = "OPPO";
-          model = "OPPO Device";
+          vendor = "OPPO"; model = "OPPO Device";
         } else if (/vivo|V2\d+/i.test(ua)) {
-          vendor = "Vivo";
-          model = "Vivo Device";
+          vendor = "Vivo"; model = "Vivo Device";
         }
       } else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
         vendor = "Apple";
         model = (/ipad/i.test(ua) || navigator.maxTouchPoints > 1) ? "iPad" : "iPhone";
       } else if (/macintosh/i.test(ua)) {
-        vendor = "Apple";
-        model = "Mac / MacBook";
+        vendor = "Apple"; model = "Mac / MacBook";
       }
 
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Ho_Chi_Minh";
@@ -2200,8 +2338,7 @@
           const { device, location } = getDeviceAndLocationInfo();
           emailjs.send(SERVICE_ID, TEMPLATE_ID, {
             time: new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }),
-            device,
-            location,
+            device, location,
             message: "[System] New visitor access on your personal web page w.bio (No message left).",
             referrer: document.referrer || "Direct Access"
           }).then(() => sessionStorage.setItem("email_notified", "true"))
@@ -2218,16 +2355,8 @@
       const sendBtnText = document.getElementById("send-btn-text");
       const messageInput = document.getElementById("visitor-message");
 
-      function openModal() {
-        modal.classList.add("active");
-        modal.setAttribute("aria-hidden", "false");
-      }
-
-      function closeModal() {
-        modal.classList.remove("active");
-        modal.setAttribute("aria-hidden", "true");
-        messageInput.value = "";
-      }
+      function openModal() { modal.classList.add("active"); modal.setAttribute("aria-hidden", "false"); }
+      function closeModal() { modal.classList.remove("active"); modal.setAttribute("aria-hidden", "true"); messageInput.value = ""; }
 
       openBtn.addEventListener("click", openModal);
       closeBtn.addEventListener("click", closeModal);
@@ -2235,10 +2364,7 @@
 
       sendBtn.addEventListener("click", () => {
         const userMsg = messageInput.value.trim();
-        if (!userMsg) {
-          alert("Please enter your message!");
-          return;
-        }
+        if (!userMsg) { alert("Please enter your message!"); return; }
 
         sendBtnText.textContent = "Sending...";
         sendBtn.style.opacity = "0.7";
@@ -2247,10 +2373,7 @@
         const { device, location } = getDeviceAndLocationInfo();
         emailjs.send(SERVICE_ID, TEMPLATE_ID, {
           time: new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }),
-          device,
-          location,
-          message: userMsg,
-          referrer: "Instant Message Pop-up (Web Form)"
+          device, location, message: userMsg, referrer: "Instant Message Pop-up (Web Form)"
         }).then(() => {
           sendBtnText.textContent = "Sent Successfully!";
           sendBtn.style.background = "#22c55e";
@@ -2262,10 +2385,7 @@
           }, 1500);
         }).catch(() => {
           sendBtnText.textContent = "Send Failed!";
-          setTimeout(() => {
-            sendBtnText.textContent = "Send";
-            sendBtn.style.opacity = "1";
-          }, 2000);
+          setTimeout(() => { sendBtnText.textContent = "Send"; sendBtn.style.opacity = "1"; }, 2000);
         });
       });
     }
@@ -2302,14 +2422,12 @@
 
         e.preventDefault();
         const openedTab = window.open(gmailComposeUrl, "_blank", "noopener,noreferrer");
-        if (!openedTab) {
-          window.location.href = mailtoHref;
-        }
+        if (!openedTab) window.location.href = mailtoHref;
       });
     }
 
     /* ==========================================================
-       TRÌNH PHÁT NHẠC KIỂU SPOTIFY & GAINNODE TĂNG CƯỜNG ÂM LƯỢNG (neungayay.mp3)
+       TRÌNH PHÁT NHẠC KIỂU SPOTIFY & GAINNODE TĂNG CƯỜNG ÂM LƯỢNG
        ========================================================== */
     function initSpotifyAudioPlayer() {
       const openModalBtn = document.getElementById("open-music-modal-btn");
@@ -2333,24 +2451,11 @@
       const currentTimeLbl = document.getElementById("current-time-lbl");
       const durationLbl = document.getElementById("duration-lbl");
 
-      let audioCtx = null;
-      let audioBuffer = null;
-      let sourceNode = null;
-      let gainNode = null;
-
-      let isPlaying = false;
-      let isLoaded = false;
-      let isLooping = true;
-
-      let startTime = 0;
-      let pauseOffset = 0;
-      let duration = 0;
-      let animFrameId = null;
-      let noteIntervalId = null;
-
-      let activeFloatingNotes = [];
-      let notesAnimFrameId = null;
-      let noteLaneIndex = 0;
+      let audioCtx = null, audioBuffer = null, sourceNode = null, gainNode = null;
+      let isPlaying = false, isLoaded = false, isLooping = true;
+      let startTime = 0, pauseOffset = 0, duration = 0;
+      let animFrameId = null, noteIntervalId = null;
+      let activeFloatingNotes = [], notesAnimFrameId = null, noteLaneIndex = 0;
 
       function formatTime(seconds) {
         if (isNaN(seconds) || seconds < 0) return "00:00";
@@ -2359,29 +2464,15 @@
         return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       }
 
-      function openModal() {
-        musicModal.classList.add("active");
-        musicModal.setAttribute("aria-hidden", "false");
-      }
-
-      function closeModal() {
-        musicModal.classList.remove("active");
-        musicModal.setAttribute("aria-hidden", "true");
-      }
+      function openModal() { musicModal.classList.add("active"); musicModal.setAttribute("aria-hidden", "false"); }
+      function closeModal() { musicModal.classList.remove("active"); musicModal.setAttribute("aria-hidden", "true"); }
 
       openModalBtn.addEventListener("click", openModal);
       closeModalBtn.addEventListener("click", closeModal);
       musicModal.addEventListener("click", (e) => { if (e.target === musicModal) closeModal(); });
 
-      /* ==========================================================
-         HỆ THỐNG NỐT NHẠC, PIANO & VIOLIN BAY TỪ DƯỚI POP-UP VÀ BỊ HÚT VÀO ĐĨA THAN
-         ========================================================== */
       const symbols = ["𝄞", "♩", "♪", "♫", "♬", "🎹", "🎻"];
-      const spawnLanes = [
-        [0.14, 0.32],
-        [0.42, 0.58],
-        [0.68, 0.86]
-      ];
+      const spawnLanes = [[0.14, 0.32], [0.42, 0.58], [0.68, 0.86]];
 
       function spawnFloatingNote() {
         if (!isPlaying || document.hidden) return;
@@ -2389,7 +2480,6 @@
 
         const cardW = musicModalCard.offsetWidth || 360;
         const cardH = musicModalCard.offsetHeight || 520;
-
         const targetX = vinylRecord.offsetParent
           ? (vinylRecord.offsetParent.offsetLeft + vinylRecord.offsetLeft + vinylRecord.offsetWidth / 2)
           : (cardW / 2);
@@ -2403,38 +2493,22 @@
 
         const lane = spawnLanes[noteLaneIndex % spawnLanes.length];
         noteLaneIndex++;
-
         const startX = (lane[0] + Math.random() * (lane[1] - lane[0])) * cardW;
         const startY = cardH + 14;
-
         const sideDir = startX < targetX ? -1 : (startX > targetX ? 1 : (Math.random() > 0.5 ? 1 : -1));
-        const initVx = sideDir * (0.35 + Math.random() * 0.55);
-        const initVy = -(1.55 + Math.random() * 0.45);
 
         musicModalCard.appendChild(el);
-
-        const noteObj = {
-          element: el,
-          x: startX,
-          y: startY,
-          vx: initVx,
-          vy: initVy,
-          targetX,
-          targetY,
-          swirlDir: sideDir,
-          swayPhase: Math.random() * Math.PI * 2,
+        activeFloatingNotes.push({
+          element: el, x: startX, y: startY,
+          vx: sideDir * (0.35 + Math.random() * 0.55),
+          vy: -(1.55 + Math.random() * 0.45),
+          targetX, targetY, swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.045 + Math.random() * 0.025,
-          rotation: (Math.random() - 0.5) * 28,
-          rotSpeed: (Math.random() - 0.5) * 1.4,
-          opacity: 0,
-          maxOpacity: 0.48 + Math.random() * 0.22,
-          scale: 0.45,
-          baseScale: 0.85 + Math.random() * 0.3,
-          life: 0,
-          isFadingOut: false
-        };
-
-        activeFloatingNotes.push(noteObj);
+          rotation: (Math.random() - 0.5) * 28, rotSpeed: (Math.random() - 0.5) * 1.4,
+          opacity: 0, maxOpacity: 0.48 + Math.random() * 0.22,
+          scale: 0.45, baseScale: 0.85 + Math.random() * 0.3,
+          life: 0, isFadingOut: false
+        });
       }
 
       function updateFloatingNotesLoop() {
@@ -2442,7 +2516,6 @@
           const n = activeFloatingNotes[i];
           n.life++;
           n.swayPhase += n.swaySpeed;
-
           const dx = n.targetX - n.x;
           const dy = n.targetY - n.y;
           const dist = Math.hypot(dx, dy);
@@ -2450,69 +2523,36 @@
           if (!n.isFadingOut) {
             const pullZone = 270;
             const pullStrength = dist < pullZone ? Math.pow(1 - dist / pullZone, 1.45) : 0;
-
             if (dist > 1) {
-              const nx = dx / dist;
-              const ny = dy / dist;
-
-              const suctionForce = 0.045 + pullStrength * 0.34;
-              n.vx += nx * suctionForce;
-              n.vy += ny * suctionForce;
-
-              const vortexForce = pullStrength * 0.14;
-              n.vx += -ny * vortexForce;
-              n.vy += nx * vortexForce;
+              const nx = dx / dist, ny = dy / dist;
+              n.vx += nx * (0.045 + pullStrength * 0.34) + (-ny * pullStrength * 0.14);
+              n.vy += ny * (0.045 + pullStrength * 0.34) + (nx * pullStrength * 0.14);
             }
-
             const drag = 0.962 - pullStrength * 0.045;
-            n.vx *= drag;
-            n.vy *= drag;
-
-            const waveX = Math.cos(n.swayPhase) * 0.35 * (1 - pullStrength);
-            n.x += n.vx + waveX;
+            n.vx *= drag; n.vy *= drag;
+            n.x += n.vx + Math.cos(n.swayPhase) * 0.35 * (1 - pullStrength);
             n.y += n.vy;
-
             n.rotation += n.rotSpeed + pullStrength * 5.2;
 
             if (n.life < 28) {
-              const fadeIn = n.life / 28;
-              n.opacity = fadeIn * n.maxOpacity;
-              n.scale = 0.45 + fadeIn * (n.baseScale - 0.45);
+              const f = n.life / 28;
+              n.opacity = f * n.maxOpacity; n.scale = 0.45 + f * (n.baseScale - 0.45);
             } else if (dist < 95) {
-              const absorbRatio = Math.max(0, (dist - 12) / 83);
-              n.opacity = absorbRatio * n.maxOpacity;
-              n.scale = Math.max(0.08, absorbRatio * n.baseScale);
+              const r = Math.max(0, (dist - 12) / 83);
+              n.opacity = r * n.maxOpacity; n.scale = Math.max(0.08, r * n.baseScale);
             } else {
-              n.opacity = n.maxOpacity;
-              n.scale = n.baseScale;
+              n.opacity = n.maxOpacity; n.scale = n.baseScale;
             }
-
-            if (dist <= 14 || n.life > 420) {
-              n.element.remove();
-              activeFloatingNotes.splice(i, 1);
-              continue;
-            }
+            if (dist <= 14 || n.life > 420) { n.element.remove(); activeFloatingNotes.splice(i, 1); continue; }
           } else {
-            n.x += n.vx;
-            n.y += n.vy;
-            n.opacity -= 0.025;
-            n.scale *= 0.96;
-            if (n.opacity <= 0) {
-              n.element.remove();
-              activeFloatingNotes.splice(i, 1);
-              continue;
-            }
+            n.x += n.vx; n.y += n.vy; n.opacity -= 0.025; n.scale *= 0.96;
+            if (n.opacity <= 0) { n.element.remove(); activeFloatingNotes.splice(i, 1); continue; }
           }
-
           n.element.style.opacity = Math.max(0, n.opacity).toFixed(3);
           n.element.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${n.scale.toFixed(3)}) rotate(${n.rotation.toFixed(1)}deg)`;
         }
-
-        if (isPlaying || activeFloatingNotes.length > 0) {
-          notesAnimFrameId = requestAnimationFrame(updateFloatingNotesLoop);
-        } else {
-          notesAnimFrameId = null;
-        }
+        if (isPlaying || activeFloatingNotes.length > 0) notesAnimFrameId = requestAnimationFrame(updateFloatingNotesLoop);
+        else notesAnimFrameId = null;
       }
 
       async function loadAudioFile() {
@@ -2526,9 +2566,7 @@
           durationLbl.textContent = formatTime(duration);
           seekSlider.max = duration;
           isLoaded = true;
-        } catch (e) {
-          console.error("Lỗi tải tệp âm thanh neungayay.mp3:", e);
-        }
+        } catch (e) { console.error("Lỗi tải tệp âm thanh neungayay.mp3:", e); }
       }
 
       function updateUIState(playing) {
@@ -2537,40 +2575,23 @@
           vinylRecord.classList.add("spinning");
           mainMusicBtn.classList.add("playing");
           musicMainIcon.className = "fa-solid fa-compact-disc";
-
           const noteIntervalMs = window.innerWidth < 768 ? 980 : 780;
-          if (!noteIntervalId) {
-            spawnFloatingNote();
-            noteIntervalId = setInterval(spawnFloatingNote, noteIntervalMs);
-          }
-          if (!notesAnimFrameId) {
-            notesAnimFrameId = requestAnimationFrame(updateFloatingNotesLoop);
-          }
+          if (!noteIntervalId) { spawnFloatingNote(); noteIntervalId = setInterval(spawnFloatingNote, noteIntervalMs); }
+          if (!notesAnimFrameId) notesAnimFrameId = requestAnimationFrame(updateFloatingNotesLoop);
         } else {
           playIcon.className = "fa-solid fa-play";
           vinylRecord.classList.remove("spinning");
           mainMusicBtn.classList.remove("playing");
           musicMainIcon.className = "fa-solid fa-music";
-
-          if (noteIntervalId) {
-            clearInterval(noteIntervalId);
-            noteIntervalId = null;
-          }
-
-          activeFloatingNotes.forEach(n => {
-            n.isFadingOut = true;
-          });
+          if (noteIntervalId) { clearInterval(noteIntervalId); noteIntervalId = null; }
+          activeFloatingNotes.forEach(n => { n.isFadingOut = true; });
         }
       }
 
       function updateVolumeIcon(vol) {
-        if (vol === 0) {
-          volumeIcon.className = "fa-solid fa-volume-off";
-        } else if (vol <= 1.0) {
-          volumeIcon.className = "fa-solid fa-volume-low";
-        } else {
-          volumeIcon.className = "fa-solid fa-volume-high";
-        }
+        if (vol === 0) volumeIcon.className = "fa-solid fa-volume-off";
+        else if (vol <= 1.0) volumeIcon.className = "fa-solid fa-volume-low";
+        else volumeIcon.className = "fa-solid fa-volume-high";
       }
 
       function playSound(offset = 0) {
@@ -2589,17 +2610,6 @@
 
         sourceNode.connect(gainNode);
         gainNode.connect(audioCtx.destination);
-
-        sourceNode.onended = () => {
-          if (!isLooping && isPlaying && (audioCtx.currentTime - startTime >= duration)) {
-            stopSound();
-            pauseOffset = 0;
-            seekSlider.value = 0;
-            seekFill.style.width = "0%";
-            currentTimeLbl.textContent = "00:00";
-          }
-        };
-
         sourceNode.start(0, offset);
         startTime = audioCtx.currentTime - offset;
         isPlaying = true;
@@ -2609,10 +2619,7 @@
 
       function stopSound() {
         if (sourceNode) {
-          try {
-            pauseOffset = (audioCtx.currentTime - startTime) % duration;
-            sourceNode.stop();
-          } catch(e) {}
+          try { pauseOffset = (audioCtx.currentTime - startTime) % duration; sourceNode.stop(); } catch(e) {}
           sourceNode = null;
         }
         isPlaying = false;
@@ -2632,38 +2639,27 @@
       playBtn.addEventListener("click", async () => {
         if (!isLoaded) await loadAudioFile();
         if (!isLoaded) return;
-
-        if (isPlaying) {
-          stopSound();
-        } else {
-          playSound(pauseOffset);
-        }
+        if (isPlaying) stopSound(); else playSound(pauseOffset);
       });
 
       rewindBtn.addEventListener("click", () => {
         if (!isLoaded) return;
         let currentPos = isPlaying ? (audioCtx.currentTime - startTime) % duration : pauseOffset;
-        currentPos = Math.max(0, currentPos - 5);
-        pauseOffset = currentPos;
-        seekSlider.value = currentPos;
-        seekFill.style.width = `${(currentPos / duration) * 100}%`;
-        currentTimeLbl.textContent = formatTime(currentPos);
-        if (isPlaying) {
-          playSound(pauseOffset);
-        }
+        pauseOffset = Math.max(0, currentPos - 5);
+        seekSlider.value = pauseOffset;
+        seekFill.style.width = `${(pauseOffset / duration) * 100}%`;
+        currentTimeLbl.textContent = formatTime(pauseOffset);
+        if (isPlaying) playSound(pauseOffset);
       });
 
       forwardBtn.addEventListener("click", () => {
         if (!isLoaded) return;
         let currentPos = isPlaying ? (audioCtx.currentTime - startTime) % duration : pauseOffset;
-        currentPos = Math.min(duration, currentPos + 5);
-        pauseOffset = currentPos;
-        seekSlider.value = currentPos;
-        seekFill.style.width = `${(currentPos / duration) * 100}%`;
-        currentTimeLbl.textContent = formatTime(currentPos);
-        if (isPlaying) {
-          playSound(pauseOffset);
-        }
+        pauseOffset = Math.min(duration, currentPos + 5);
+        seekSlider.value = pauseOffset;
+        seekFill.style.width = `${(pauseOffset / duration) * 100}%`;
+        currentTimeLbl.textContent = formatTime(pauseOffset);
+        if (isPlaying) playSound(pauseOffset);
       });
 
       seekSlider.addEventListener("input", (e) => {
@@ -2671,22 +2667,17 @@
         seekFill.style.width = `${(val / duration) * 100}%`;
         currentTimeLbl.textContent = formatTime(val);
         pauseOffset = val;
-        if (isPlaying) {
-          playSound(pauseOffset);
-        }
+        if (isPlaying) playSound(pauseOffset);
       });
 
       volumeSlider.addEventListener("input", (e) => {
         const vol = parseFloat(e.target.value);
-        if (gainNode) {
-          gainNode.gain.value = vol;
-        }
+        if (gainNode) gainNode.gain.value = vol;
         volumeFill.style.width = `${(vol / 2.5) * 100}%`;
         updateVolumeIcon(vol);
       });
 
       volumeFill.style.width = `${(1.0 / 2.5) * 100}%`;
-
       loadAudioFile();
     }
   </script>
